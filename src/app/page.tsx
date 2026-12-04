@@ -196,25 +196,23 @@ export default function LandingPage() {
       <main>
         {/* Hero nítido */}
         <section className="landing-hero">
-          <div className="mx-auto max-w-5xl px-5 pb-16 pt-12 text-center md:pb-24 md:pt-20">
+          <div className="mx-auto max-w-5xl px-5 pb-12 pt-8 text-center md:pb-24 md:pt-20">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm">
               <Shield className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
               App para MEI · controle financeiro sem planilha
             </div>
 
-            <h1 className="mx-auto max-w-3xl text-[2.1rem] font-extrabold leading-[1.1] tracking-tight text-slate-900 md:text-5xl lg:text-[3.25rem]">
-              Saiba quanto o seu MEI{" "}
-              <span className="text-mustard-text">
-                realmente lucrou este mês.
-              </span>
+            <h1 className="mx-auto max-w-3xl text-[2.1rem] font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-5xl lg:text-[3.25rem]">
+              Tire foto do PIX. Veja quanto o seu MEI{" "}
+              <span className="text-mustard-text">realmente lucrou.</span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-md text-lg font-medium leading-relaxed text-slate-600 md:text-xl">
-              Tire foto do comprovante ou do PIX. O LucroMEI lê, organiza e
-              mostra o que sobrou. Sem planilha.
+            <p className="mx-auto mt-4 max-w-md text-lg font-medium leading-relaxed text-slate-600 md:text-xl">
+              O LucroMEI lê o comprovante e mostra o que sobrou no mês. Sem
+              planilha.
             </p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3">
+            <div className="mt-6 flex flex-col items-center justify-center gap-3">
               <CtaLink local="hero">
                 <Button
                   size="lg"
@@ -235,7 +233,59 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <ul className="mx-auto mt-8 flex max-w-lg flex-wrap md:max-w-3xl items-center justify-center gap-2 text-xs font-medium text-slate-600 md:text-sm">
+            <div className="mx-auto mt-5 flex max-w-md items-center gap-3 text-left">
+              <img
+                src="/images/sandra.jpg"
+                alt="Sandra, fundadora da LucroMEI"
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded-full object-cover"
+              />
+              <p className="text-sm font-medium leading-snug text-slate-600">
+                Eu sou a Sandra. Uso o LucroMEI todo mês para controlar as
+                contas da Cirandando, a minha empresa.
+              </p>
+            </div>
+
+            <div className="demo-phone mx-auto mt-6 max-w-sm rounded-2xl p-4 text-left">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-sm font-bold text-slate-800">
+                  Resumo do caixa
+                </span>
+                <span className="text-xs font-medium text-slate-500">Exemplo</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+                    Receitas
+                  </p>
+                  <p className="mt-1 text-xl font-extrabold tabular-nums text-emerald-900">
+                    R$ 1.650
+                  </p>
+                </div>
+                <div className="rounded-xl border border-rose-200 bg-rose-50 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-rose-800">
+                    Despesas
+                  </p>
+                  <p className="mt-1 text-xl font-extrabold tabular-nums text-rose-900">
+                    R$ 458
+                  </p>
+                </div>
+                <div className="col-span-2 rounded-xl bg-slate-900 p-4 text-white">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">
+                    Lucro estimado
+                  </p>
+                  <p className="mt-1 text-2xl font-extrabold tabular-nums tracking-tight">
+                    R$ 1.192
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-emerald-300">
+                    Impostos aprox. R$ 80,90 (DAS MEI)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <ul className="mx-auto mt-6 flex max-w-lg flex-wrap md:max-w-3xl items-center justify-center gap-2 text-xs font-medium text-slate-600 md:text-sm">
               <li className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-white/80 px-3 py-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" strokeWidth={2.5} />
                 14 dias grátis, sem cartão
@@ -251,7 +301,7 @@ export default function LandingPage() {
             </ul>
 
             {/* Veja funcionando — logo depois do botão principal */}
-            <div className="mx-auto mt-16 max-w-3xl">
+            <div className="mx-auto mt-10 max-w-3xl">
               <h2 className="text-xl font-extrabold tracking-tight text-slate-900 md:text-2xl">
                 Veja funcionando
               </h2>
@@ -261,8 +311,8 @@ export default function LandingPage() {
               </p>
               <div className="mx-auto mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm">
                 <DemoVideo
-                  src="/videos/demo.mp4?v=2"
-                  poster="/videos/demo.jpg?v=2"
+                  src="/videos/demo.mp4?v=3"
+                  poster="/videos/demo.jpg?v=3"
                   title="Demonstração da LucroMEI: foto do comprovante, leitura e salvamento"
                 />
               </div>
@@ -327,8 +377,8 @@ export default function LandingPage() {
                 Quem criou a LucroMEI
               </h2>
               <p className="mt-3 text-base font-medium leading-relaxed text-slate-700">
-                Eu sou a Sandra. Eu uso a LucroMEI todo mês para controlar as
-                contas da minha própria empresa.
+                Eu sou a Sandra. Uso o LucroMEI todo mês para controlar as
+                contas da Cirandando, a minha empresa.
               </p>
               <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">
                 Criei o app porque planilha dava trabalho demais. Se tiver
@@ -346,44 +396,6 @@ export default function LandingPage() {
               >
                 Siga no Instagram @lucromei.oficial
               </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Demo card — alto contraste */}
-        <section className="mx-auto max-w-md px-4 py-16">
-          <div className="demo-phone rounded-2xl p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-800">Resumo do caixa</span>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
-                  Receitas
-                </p>
-                <p className="mt-1 text-2xl font-extrabold tabular-nums text-emerald-900">
-                  R$ 1.650
-                </p>
-              </div>
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-rose-800">
-                  Despesas
-                </p>
-                <p className="mt-1 text-2xl font-extrabold tabular-nums text-rose-900">
-                  R$ 458
-                </p>
-              </div>
-              <div className="col-span-2 rounded-xl bg-slate-900 p-5 text-white">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-300">
-                  Lucro estimado
-                </p>
-                <p className="mt-1 text-3xl font-extrabold tabular-nums tracking-tight">
-                  R$ 1.192
-                </p>
-                <p className="mt-2 text-sm font-medium text-emerald-300">
-                  Impostos aprox. R$ 80,90 (DAS MEI)
-                </p>
-              </div>
             </div>
           </div>
         </section>

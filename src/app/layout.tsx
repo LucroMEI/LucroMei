@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { DeferredGoogleAnalytics } from "@/components/deferred-google-analytics";
 import {
   getSiteUrl,
   SITE_DESCRIPTION,
@@ -94,7 +94,7 @@ export default function RootLayout({
       <body className="flex min-h-full max-w-full flex-col overflow-x-hidden bg-[#FAF6EE] text-slate-900">
         {children}
         <Analytics />
-        {GA_ID.startsWith("G-") ? <GoogleAnalytics gaId={GA_ID} /> : null}
+        <DeferredGoogleAnalytics gaId={GA_ID} />
       </body>
     </html>
   );
