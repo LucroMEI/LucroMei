@@ -380,12 +380,10 @@ export default function LandingPage() {
                 Quem criou a LucroMEI
               </h2>
               <p className="mt-3 text-base font-medium leading-relaxed text-slate-700">
-                Eu sou a Sandra. Uso o LucroMEI todo mês para controlar as
-                contas da Cirandando, a minha empresa.
+                Criei o app porque planilha dava trabalho demais.
               </p>
               <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">
-                Criei o app porque planilha dava trabalho demais. Se tiver
-                dúvida, fale comigo direto pela página de{" "}
+                Se tiver dúvida, fale comigo direto pela página de{" "}
                 <Link href="/contato" className="font-semibold text-emerald-700 hover:underline">
                   contato
                 </Link>
