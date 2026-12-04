@@ -184,7 +184,7 @@ export default function LandingPage() {
                 Entrar
               </Button>
             </Link>
-            <CtaLink local="topo">
+            <CtaLink local="topo" className="hidden sm:inline-flex">
               <Button size="sm" className="bg-mustard font-semibold text-white shadow-sm hover:bg-mustard-dark">
                 Testar grátis
               </Button>
@@ -196,18 +196,19 @@ export default function LandingPage() {
       <main>
         {/* Hero nítido */}
         <section className="landing-hero">
-          <div className="mx-auto max-w-5xl px-5 pb-12 pt-8 text-center md:pb-24 md:pt-20">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm">
+          <div className="mx-auto w-full max-w-5xl px-5 pb-12 pt-8 text-center md:pb-24 md:pt-20">
+            <div className="mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm">
               <Shield className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
               App para MEI · controle financeiro sem planilha
             </div>
 
-            <h1 className="mx-auto max-w-3xl text-[2.1rem] font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-5xl lg:text-[3.25rem]">
-              Tire foto do PIX. Veja quanto o seu MEI{" "}
+            <h1 className="mx-auto w-full max-w-3xl max-w-full text-[1.5rem] font-extrabold leading-[1.25] tracking-tight text-slate-900 sm:text-[2.1rem] md:text-5xl lg:text-[3.25rem]">
+              Tire foto do PIX.
+              <span className="mt-1 block">Veja quanto o seu MEI</span>
               <span className="text-mustard-text">realmente lucrou.</span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-md text-lg font-medium leading-relaxed text-slate-600 md:text-xl">
+            <p className="mx-auto mt-4 max-w-md text-base font-medium leading-relaxed text-slate-600 md:text-xl">
               O LucroMEI lê o comprovante e mostra o que sobrou no mês. Sem
               planilha.
             </p>
@@ -233,7 +234,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="mx-auto mt-5 flex max-w-md items-center gap-3 text-left">
+            <div className="mx-auto mt-5 flex w-full max-w-md items-center gap-3 px-1 text-left">
               <img
                 src="/images/sandra.jpg"
                 alt="Sandra, fundadora da LucroMEI"
@@ -241,18 +242,20 @@ export default function LandingPage() {
                 height={48}
                 className="h-12 w-12 shrink-0 rounded-full object-cover"
               />
-              <p className="text-sm font-medium leading-snug text-slate-600">
+              <p className="min-w-0 flex-1 text-sm font-medium leading-snug text-slate-600">
                 Eu sou a Sandra. Uso o LucroMEI todo mês para controlar as
                 contas da Cirandando, a minha empresa.
               </p>
             </div>
 
-            <div className="demo-phone mx-auto mt-6 max-w-sm rounded-2xl p-4 text-left">
-              <div className="mb-3 flex items-center justify-between">
+            <div className="demo-phone mx-auto mt-5 w-full max-w-sm rounded-2xl p-3 text-left sm:p-4">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-slate-800">
                   Resumo do caixa
                 </span>
-                <span className="text-xs font-medium text-slate-500">Exemplo</span>
+                <span className="shrink-0 text-xs font-medium text-slate-500">
+                  Exemplo
+                </span>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
