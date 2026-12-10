@@ -101,16 +101,23 @@ export function ownerLeadContent(kind: OwnerLeadKind, payload: OwnerLeadPayload)
     })
     .join("\n");
   const paid = payload.paidCount ?? 0;
+  const notPaidYet =
+    rows.length === 1
+      ? "Este cadastro ainda não pagou."
+      : rows.length > 1
+        ? "Estes cadastros ainda não pagaram."
+        : "";
   return {
     subject:
       rows.length === 1
         ? "LucroMei: 1 cadastro ontem"
         : `LucroMei: ${rows.length} cadastros ontem`,
     text: [
-      "Cadastros de ontem:",
+      "Novos cadastros de ontem, no teste gratuito de 14 dias:",
       list || "• (nenhum)",
+      ...(notPaidYet ? [notPaidYet] : []),
       "",
-      `Assinantes pagos agora: ${paid}.`,
+      `Assinantes que já pagam: ${paid}.`,
       "",
       "LucroMei",
     ].join("\n"),
