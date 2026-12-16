@@ -3,7 +3,10 @@ export type BlogPost = {
   title: string;
   description: string;
   keywords: string[];
+  /** Publicação (YYYY-MM-DD). */
   date: string;
+  /** Última atualização do texto, se diferente da publicação. */
+  updated?: string;
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -50,15 +53,18 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "relatorio-mensal-mei",
-    title: "Relatório mensal do MEI: o que é, prazo e como fazer sem planilha",
+    title: "Como saber meu faturamento MEI e fazer a declaração mensal",
     description:
-      "O Relatório Mensal de Receitas Brutas é obrigação do MEI. Veja o que preencher, até quando, onde guardar e um jeito simples de não esquecer.",
+      "Veja como saber o faturamento do seu MEI mês a mês, preencher o relatório mensal e quanto dá por mês o limite de R$ 81 mil por ano.",
     keywords: [
+      "como saber meu faturamento mei",
+      "faturamento mensal mei",
+      "declaração de faturamento mensal mei",
       "relatorio mensal mei",
       "relatório mensal de receitas brutas",
-      "controle financeiro mei",
     ],
     date: "2026-11-27",
+    updated: "2026-12-16",
   },
 ];
 

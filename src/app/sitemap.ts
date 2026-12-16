@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_POSTS } from "@/lib/blog";
 import { canonicalUrl } from "@/lib/site";
 
 /** Páginas públicas indexáveis (sem login/cadastro/área logada). */
@@ -39,10 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return publicPaths.map(({ path, priority, changeFrequency }) => ({
-    url: canonicalUrl(path),
-    lastModified: new Date(),
-    changeFrequency,
-    priority,
-  }));
+  return publicPaths.map(({ path, priority, changeFrequency }) => {
+    const slug = path.startsWith("/blog/") ? path.slice("/blog/".length) : "";
+    const updated = BLOG_POSTS.find((post) => post.slug === slug)?.updated;
+    return {
+      url: canonicalUrl(path),
+      lastModified: updated ? new Date(`${updated}T12:00:00.000Z`) : new Date(),
+      changeFrequency,
+      priority,
+    };
+  });
 }

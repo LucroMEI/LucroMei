@@ -2,14 +2,19 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { InstagramLink } from "@/components/instagram-link";
 import { Button } from "@/components/ui/button";
+import { formatDateBR } from "@/lib/format";
 
 export function BlogShell({
   title,
   description,
+  date,
+  updated,
   children,
 }: {
   title: string;
   description?: string;
+  date?: string;
+  updated?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -49,6 +54,13 @@ export function BlogShell({
         {description && (
           <p className="mt-3 text-base text-slate-600">{description}</p>
         )}
+        {(date || updated) && (
+          <p className="mt-2 text-sm font-medium text-slate-500">
+            {date && <>Publicado em {formatDateBR(date)}</>}
+            {date && updated && " · "}
+            {updated && <>Atualizado em {formatDateBR(updated)}</>}
+          </p>
+        )}
         <article className="prose-blog mt-8 space-y-5 text-[15px] leading-relaxed text-slate-700">
           {children}
         </article>
@@ -87,6 +99,14 @@ export function H2({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function H3({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="pt-1 text-lg font-bold tracking-tight text-slate-900">
+      {children}
+    </h3>
+  );
+}
+
 export function P({ children }: { children: React.ReactNode }) {
   return <p className="text-slate-700">{children}</p>;
 }
@@ -98,5 +118,15 @@ export function Ul({ items }: { items: React.ReactNode[] }) {
         <li key={i}>{item}</li>
       ))}
     </ul>
+  );
+}
+
+export function Ol({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ol className="list-decimal space-y-2 pl-5 text-slate-700">
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ol>
   );
 }

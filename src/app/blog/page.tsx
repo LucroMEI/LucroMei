@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BlogShell } from "@/components/blog-shell";
 import { BLOG_POSTS } from "@/lib/blog";
 import { Button } from "@/components/ui/button";
+import { formatDateBR } from "@/lib/format";
 import { urlMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,7 +26,11 @@ export default function BlogIndexPage() {
             href={`/blog/${post.slug}`}
             className="block rounded-2xl border border-[#EAD6D8] bg-white p-5 shadow-sm transition hover:border-[#C4A35A]"
           >
-            <p className="text-xs font-medium text-slate-500">{post.date}</p>
+            <p className="text-xs font-medium text-slate-500">
+              {post.updated
+                ? `Atualizado em ${formatDateBR(post.updated)}`
+                : formatDateBR(post.date)}
+            </p>
             <h2 className="mt-1 text-lg font-bold text-slate-900">{post.title}</h2>
             <p className="mt-2 text-sm text-slate-600">{post.description}</p>
             <p className="mt-3 text-sm font-semibold text-emerald-700">

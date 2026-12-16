@@ -16,6 +16,7 @@ import { Disclaimer } from "@/components/disclaimer";
 import { SiteFooter } from "@/components/site-footer";
 import { DemoVideo } from "@/components/demo-video";
 import { CtaLink } from "@/components/cta-link";
+import { SignupBenefit } from "@/components/signup-benefit";
 import { StickyCta } from "@/components/sticky-cta";
 import {
   canonicalUrl,
@@ -213,7 +214,11 @@ export default function LandingPage() {
               planilha.
             </p>
 
-            <div className="mt-6 flex flex-col items-center justify-center gap-3">
+            <div className="mx-auto mt-5 w-full max-w-md">
+              <SignupBenefit className="rounded-2xl border border-emerald-200 bg-white px-3.5 py-3 shadow-sm" />
+            </div>
+
+            <div className="mt-4 flex flex-col items-center justify-center gap-3">
               <CtaLink local="hero">
                 <Button
                   size="lg"
@@ -223,9 +228,6 @@ export default function LandingPage() {
                   <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
                 </Button>
               </CtaLink>
-              <p className="text-xs font-medium text-slate-500">
-                Sem cartão · só e-mail e senha · sem cobrança automática
-              </p>
               <Link
                 href="/login"
                 className="text-sm font-semibold text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
