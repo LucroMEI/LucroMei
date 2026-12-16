@@ -120,7 +120,7 @@ export default function LimiteMeiPage() {
       <P>
         Veja também:{" "}
         <Link href="/blog/relatorio-mensal-mei" className={link}>
-          Relatório mensal do MEI
+          Como saber o faturamento mensal do MEI
         </Link>{" "}
         e{" "}
         <Link href="/blog/controle-financeiro-mei" className={link}>

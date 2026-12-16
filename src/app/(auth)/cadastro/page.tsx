@@ -1,16 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PasswordField } from "@/components/password-field";
+import { SignupBenefit } from "@/components/signup-benefit";
+import { loadGoogleAnalyticsNow } from "@/components/deferred-google-analytics";
 import { isSupabaseConfigured, createClient } from "@/lib/supabase/client";
 import { ensureUserSettings } from "@/lib/user-settings";
 import { rememberEmail } from "@/lib/saved-accounts";
-import { trackCadastroErro, trackLead } from "@/lib/lead-client";
+import {
+  fieldErrorType,
+  trackCadastroComecou,
+  trackCadastroErro,
+  trackCadastroGoogleClique,
+  trackLead,
+  type CadastroErroOrigem,
+} from "@/lib/lead-client";
 import { authErrorMessage, authErrorType } from "@/lib/auth-errors";
 
 /** Kill-switch: NEXT_PUBLIC_CADASTRO_GOOGLE=0 esconde o botão Google no cadastro. */
@@ -26,13 +35,40 @@ export default function CadastroPage() {
   const [done, setDone] = useState(false);
   const [needsEmailConfirm, setNeedsEmailConfirm] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const started = useRef(false);
 
-  function fail(message: string, errorType: string, method: "email" | "google" = "email") {
+  useEffect(() => {
+    loadGoogleAnalyticsNow();
+  }, []);
+
+  function markStarted(campo: "email" | "senha", value: string) {
+    if (started.current || value.length === 0) return;
+    started.current = true;
+    trackCadastroComecou(campo);
+  }
+
+  function fail(
+    message: string,
+    errorType: string,
+    method: "email" | "google" = "email",
+    origem: CadastroErroOrigem = "servidor"
+  ) {
     setError(message);
-    trackCadastroErro(errorType, method);
+    trackCadastroErro(errorType, method, origem);
+  }
+
+  function trackBlockedSubmit(form: HTMLFormElement) {
+    const seen = new Set<string>();
+    form.querySelectorAll("input").forEach((input) => {
+      const tipo = fieldErrorType(input);
+      if (!tipo || seen.has(tipo)) return;
+      seen.add(tipo);
+      trackCadastroErro(tipo, "email", "validacao");
+    });
   }
 
   async function signUpGoogle() {
+    trackCadastroGoogleClique();
     setError("");
     if (!isSupabaseConfigured()) {
       fail("Cadastro indisponível agora. Tente de novo em instantes.", "supabase_off", "google");
@@ -57,9 +93,15 @@ export default function CadastroPage() {
     }
   }
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
+    const form = e.currentTarget;
+    if (!form.checkValidity()) {
+      trackBlockedSubmit(form);
+      form.reportValidity();
+      return;
+    }
     setLoading(true);
     try {
       if (!isSupabaseConfigured()) {
@@ -67,7 +109,12 @@ export default function CadastroPage() {
         return;
       }
       if (password.length < 6) {
-        fail("Senha deve ter pelo menos 6 caracteres.", "senha_curta");
+        fail(
+          "Senha deve ter pelo menos 6 caracteres.",
+          "senha_curta",
+          "email",
+          "validacao"
+        );
         return;
       }
       const supabase = createClient();
@@ -149,12 +196,9 @@ export default function CadastroPage() {
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Começar o teste grátis</CardTitle>
-          <CardDescription>
-            <strong>14 dias grátis</strong>, <strong>sem cartão</strong>. Depois é
-            só tirar foto do último PIX ou da notinha.
-          </CardDescription>
         </CardHeader>
         <CardContent>
+          <SignupBenefit className="mb-4 rounded-xl bg-emerald-50 px-3 py-2.5" />
           {done ? (
             <div className="space-y-3 text-center text-sm text-slate-700">
               {needsEmailConfirm ? (
@@ -199,9 +243,11 @@ export default function CadastroPage() {
             <form
               onSubmit={onSubmit}
               className="space-y-4"
+              id="lucromei-cadastro"
               name="lucromei-cadastro"
               autoComplete="on"
               method="post"
+              noValidate
             >
               <div>
                 <Label htmlFor="email">E-mail</Label>
@@ -211,12 +257,10 @@ export default function CadastroPage() {
                   type="email"
                   autoComplete="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onInvalid={(e) =>
-                    trackCadastroErro(
-                      e.currentTarget.validity.valueMissing ? "email_vazio" : "email_invalido_form"
-                    )
-                  }
+                  onChange={(e) => {
+                    markStarted("email", e.target.value);
+                    setEmail(e.target.value);
+                  }}
                   placeholder="voce@email.com"
                   required
                 />
@@ -226,7 +270,10 @@ export default function CadastroPage() {
                 name="password"
                 autoComplete="new-password"
                 value={password}
-                onChange={setPassword}
+                onChange={(value) => {
+                  markStarted("senha", value);
+                  setPassword(value);
+                }}
                 placeholder="Mínimo 6 caracteres"
                 required
                 minLength={6}
